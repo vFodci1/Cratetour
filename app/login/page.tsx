@@ -1,35 +1,24 @@
-"use client";
-import { useState, useEffect } from "react";
-import { supabase } from "@/lib/supabaseClient";
-
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [msg, setMsg] = useState("");
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: typeof window !== "undefined" ? window.location.origin : undefined },
-    });
-    setMsg(error ? error.message : "Check your email for the login link.");
-  };
-
   return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <form onSubmit={handleLogin} className="w-full max-w-sm space-y-4 p-6 rounded-2xl shadow bg-white">
-        <h1 className="text-2xl font-bold">Sign in</h1>
-        <input
-          className="w-full border rounded p-2"
-          type="email"
-          placeholder="you@example.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <button className="w-full rounded bg-black text-white py-2">Send magic link</button>
-        {msg && <p className="text-sm">{msg}</p>}
-      </form>
-    </main>
+    <div className="flex items-center justify-center min-h-screen bg-[url('/posters-bg.png')] bg-cover bg-center">
+      <div className="bg-white/95 dark:bg-neutral-900/95 shadow-2xl rounded-2xl p-8 w-full max-w-sm border border-neutral-700">
+        <h1 className="text-2xl font-bold text-center text-neutral-900 dark:text-white mb-6">
+          Sign in
+        </h1>
+        <form className="space-y-4">
+          <input
+            type="email"
+            placeholder="you@example.com"
+            className="w-full px-4 py-2 rounded-lg border border-neutral-400 bg-white text-neutral-900 placeholder-neutral-500 focus:ring-2 focus:ring-pink-500 focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-2 px-4 rounded-lg shadow-md"
+          >
+            Send magic link
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
